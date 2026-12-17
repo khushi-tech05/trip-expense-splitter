@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip - Expense Splitter</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div>
+        <h1 id="trip-name">Loading...</h1>
+        <p>Share code: <span id="trip-code" class="code-chip"></span></p>
+      </div>
+      <div class="topbar-actions">
+        <button id="copy-link" class="btn small secondary">Copy link</button>
+        <a href="/" class="btn small secondary">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card summary">
+      <p class="label">Total trip expenditure</p>
+      <p id="total" class="big">₹0.00</p>
+    </section>
+
+    <section class="card">
+      <h2>Balances</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Friend</th><th>Paid</th><th>Share</th><th>Net status</th></tr>
+          </thead>
+          <tbody id="balances-body"></tbody>
+        </table>
+      </div>
+      <p class="hint">Net = Paid − Share, adjusted for payments already marked as paid.</p>
+    </section>
+
+    <section class="card">
+      <h2>Settle up (minimum transfers)</h2>
+      <ul id="suggested" class="list"></ul>
+      <h3>Payments already recorded</h3>
+      <ul id="recorded" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Add an expense</h2>
+      <form id="expense-form">
+        <label>What was it for?
+          <input id="title" type="text" required maxlength="100" placeholder="e.g. Tawang momos">
+        </label>
+        <label>Who paid?
+          <select id="paid-by"></select>
+        </label>
+
+        <p class="label">How to split</p>
+        <div class="radio-row">
+          <label><input type="radio" name="split" value="equal" checked> Equal (everyone)</label>
+          <label><input type="radio" name="split" value="subset"> Selected friends</label>
+          <label><input type="radio" name="split" value="itemized"> Itemized bill + GST</label>
+        </div>
+
+        <div id="amount-box">
+          <label>Total amount (₹)
+            <input id="amount" type="text" inputmode="decimal" placeholder="e.g. 400 or 99.50">
+          </label>
+        </div>
+
+        <div id="subset-box" class="hidden">
+          <p class="label">Who shared this?</p>
+          <div id="subset-people" class="chips"></div>
+        </div>
+
+        <div id="itemized-box" class="hidden">
+          <p class="label">Items (price before GST; tax is split only among the people who had that item)</p>
+          <div id="items"></div>
+          <button type="button" id="add-item" class="btn secondary small">+ Add item</button>
+        </div>
+
+        <p id="form-error" class="error"></p>
+        <button type="submit" class="btn">Save expense</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>History</h2>
+      <div id="history"></div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/trip.js"></script>
+</body>
+</html>

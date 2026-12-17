@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arunachal Trip Expense Splitter</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>🏔️ Trip Expense Splitter</h1>
+    <p>Log who paid, split it fairly, and settle up with the fewest transfers.</p>
+  </header>
+
+  <main class="container two-col">
+    <section class="card">
+      <h2>Start a new trip</h2>
+      <form id="create-form">
+        <label>Trip name
+          <input id="trip-name" type="text" required maxlength="100" placeholder="Arunachal Trip">
+        </label>
+        <p class="label">Friends (at least 2)</p>
+        <div id="friends"></div>
+        <button type="button" id="add-friend" class="btn secondary">+ Add friend</button>
+        <p id="create-error" class="error"></p>
+        <button type="submit" class="btn">Create trip</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Open an existing trip</h2>
+      <form id="open-form">
+        <label>Share code
+          <input id="code" type="text" required maxlength="10" placeholder="e.g. 39B9FF">
+        </label>
+        <p id="open-error" class="error"></p>
+        <button type="submit" class="btn">Open trip</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>
